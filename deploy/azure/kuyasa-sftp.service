@@ -1,0 +1,23 @@
+[Unit]
+Description=Kuyasa SFTP Transfer Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=azureuser
+Group=azureuser
+WorkingDirectory=/opt/kuyasa
+EnvironmentFile=/opt/kuyasa/.env
+ExecStart=/opt/kuyasa/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=on-failure
+RestartSec=10
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/kuyasa/key_material /opt/kuyasa/archive /opt/kuyasa/staging /opt/kuyasa
+
+[Install]
+WantedBy=multi-user.target

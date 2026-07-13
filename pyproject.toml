@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=75.8.2", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kuyasa-sftp-transfer"
+version = "0.1.0"
+description = "Kuyasa SFTP File Transfer Service — secure H2H payroll file exchange"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi==0.137.1",
+    "uvicorn==0.49.0",
+    "paramiko==5.0.0",
+    "apscheduler==3.11.2",
+    "sqlalchemy==2.0.50",
+    "cryptography==49.0.0",
+    "reportlab==4.5.1",
+    "openpyxl==3.1.5",
+    "alembic==1.18.4",
+    "httpx==0.28.1",
+    "PyJWT[crypto]==2.10.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "hypothesis==6.155.2",
+    "pytest==9.1.0",
+    "httpx==0.28.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.setuptools]
+package-dir = {"" = "."}

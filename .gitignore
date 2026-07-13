@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Local runtime data
+kuyasa_sftp.db
+kuyasa_sftp.db-*
+key_material/
+archive/
+staging/
+.env
+.env.*
+
+# Node
+dashboard/node_modules/
+dashboard/dist/
+
+# IDE / tooling
+.kiro/
+.idea/
+.vscode/
+*.swp
+
+# Scratch scripts
+_scan*.py
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Vercel
+.vercel

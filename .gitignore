@@ -1,0 +1,12 @@
+# Demo key material — SSH + PGP private keys, never commit
+keys/
+.suffix
+
+# Deploy outputs
+demo_environment.txt
+functionapp.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/

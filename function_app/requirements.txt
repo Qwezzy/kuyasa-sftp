@@ -1,0 +1,6 @@
+azure-functions
+azure-identity
+azure-keyvault-secrets
+azure-storage-blob
+paramiko>=3.4
+pgpy13
